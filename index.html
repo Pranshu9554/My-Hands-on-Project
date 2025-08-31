@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JS Handson – Complete Solutions</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f4f7f9;color:#333}
+    header{background:#007acc;color:#fff;padding:20px 0;text-align:center}
+    .container{max-width:900px;margin:20px auto;padding:0 15px}
+    .card{background:#fff;border:1px solid #ddd;border-radius:6px;margin-bottom:15px;padding:15px}
+    h2{margin-top:0}
+    label{display:block;margin:8px 0 4px;font-weight:bold}
+    input[type=number],input[type=text]{width:100%;padding:8px;box-sizing:border-box}
+    button{margin-top:10px;padding:8px 16px;background:#007acc;color:#fff;border:none;border-radius:4px;cursor:pointer}
+    button:hover{background:#0060a9}
+    pre{background:#f6f8fa;border:1px solid #e1e4e8;border-radius:4px;padding:10px;font-size:14px;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JS Handson – All Problems & Solutions</h1>
+  </header>
+
+  <div class="container">
+    <!--  CONDITIONAL PROBLEMS  -->
+    <h2>Conditional Statements</h2>
+
+    <!-- 1 -->
+    <div class="card">
+      <h3>1. Divisible by 6 and 9</h3>
+      <label>Enter a number: <input type="number" id="divNum"/></label>
+      <button onclick="divisible69()">Run</button>
+      <pre id="divOut"></pre>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <h3>2. Voting Eligibility</h3>
+      <label>Age: <input type="number" id="age"/></label>
+      <button onclick="canVote()">Run</button>
+      <pre id="voteOut"></pre>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <h3>3. X vs Y Relation</h3>
+      <label>X: <input type="number" id="x"/></label>
+      <label>Y: <input type="number" id="y"/></label>
+      <button onclick="compareXY()">Run</button>
+      <pre id="relOut"></pre>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <h3>4. Grade by Switch</h3>
+      <label>Marks (0-50): <input type="number" id="marks" min="0" max="50"/></label>
+      <button onclick="gradeBySwitch()">Run</button>
+      <pre id="gradeOut"></pre>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <h3>5. Character Lookup</h3>
+      <label>Enter a char (P,Z,E,D): <input type="text" id="charIn" maxlength="1"/></label>
+      <button onclick="lookupChar()">Run</button>
+      <pre id="charOut"></pre>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <h3>6. Largest of Three Numbers</h3>
+      <label>Num1: <input type="number" id="n1"/></label>
+      <label>Num2: <input type="number" id="n2"/></label>
+      <label>Num3: <input type="number" id="n3"/></label>
+      <button onclick="largestThree()">Run</button>
+      <pre id="largestOut"></pre>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <h3>7. Second Smallest of 3 Distinct Integers</h3>
+      <label>X: <input type="number" id="s1"/></label>
+      <label>Y: <input type="number" id="s2"/></label>
+      <label>Z: <input type="number" id="s3"/></label>
+      <button onclick="secondSmallest()">Run</button>
+      <pre id="secondOut"></pre>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <h3>8. Triangle Type (acute / obtuse)</h3>
+      <label>Angle 1: <input type="number" id="ang1" min="1" max="179"/></label>
+      <label>Angle 2: <input type="number" id="ang2" min="1" max="179"/></label>
+      <label>Angle 3: <input type="number" id="ang3" min="1" max="179"/></label>
+      <button onclick="checkTriangle()">Run</button>
+      <pre id="triOut"></pre>
+    </div>
+
+    <!--  ITERATION PROBLEMS  -->
+    <h2>Iteration Statements</h2>
+
+    <!-- 1 -->
+    <div class="card">
+      <h3>1. Count of Digits</h3>
+      <label>Number: <input type="number" id="digitNum"/></label>
+      <button onclick="countDigits()">Run</button>
+      <pre id="digitOut"></pre>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <h3>2. Count 5’s in Number</h3>
+      <label>Number: <input type="number" id="fiveNum"/></label>
+      <button onclick="countFives()">Run</button>
+      <pre id="fiveOut"></pre>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <h3>3. Sum of Even Integers up to N</h3>
+      <label>N: <input type="number" id="evenN"/></label>
+      <button onclick="sumEven()">Run</button>
+      <pre id="evenOut"></pre>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <h3>4. Sum of Digits</h3>
+      <label>Number: <input type="number" id="sumDigNum"/></label>
+      <button onclick="sumDigits()">Run</button>
+      <pre id="sumDigOut"></pre>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <h3>5. Asterisk Pattern</h3>
+      <label>Lines: <input type="number" id="lines"/></label>
+      <button onclick="printPattern()">Run</button>
+      <pre id="patternOut"></pre>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <h3>6. Prime Check</h3>
+      <label>Number: <input type="number" id="primeNum"/></label>
+      <button onclick="isPrime()">Run</button>
+      <pre id="primeOut"></pre>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <h3>7. Print 1 to N</h3>
+      <label>N: <input type="number" id="printN"/></label>
+      <button onclick="print1toN()">Run</button>
+      <pre id="printOut"></pre>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <h3>8. Print Table</h3>
+      <label>Number: <input type="number" id="tableNum"/></label>
+      <button onclick="printTable()">Run</button>
+      <pre id="tableOut"></pre>
+    </div>
+  </div>
+
+  <script>
+    // ==========  CONDITIONAL  ==========
+
+    // 1
+    function divisible69(){
+      const n = +document.getElementById('divNum').value;
+      let res = (n%6===0 && n%9===0) ? "Divisible by both 6 and 9" : "Not divisible by both 6 and 9";
+      document.getElementById('divOut').textContent = res;
+    }
+
+    // 2
+    function canVote(){
+      const age = +document.getElementById('age').value;
+      document.getElementById('voteOut').textContent = age>=18 ? "Eligible to vote" : "Not eligible";
+    }
+
+    // 3
+    function compareXY(){
+      const x = +document.getElementById('x').value;
+      const y = +document.getElementById('y').value;
+      let msg;
+      if(x<y) msg="X is smaller than Y";
+      else if(x>y) msg="X is greater than Y";
+      else msg="X equals Y";
+      document.getElementById('relOut').textContent = msg;
+    }
+
+    // 4
+    function gradeBySwitch(){
+      const m = +document.getElementById('marks').value;
+      let grade;
+      switch(true){
+        case (m<=10): grade='E'; break;
+        case (m<=20): grade='D'; break;
+        case (m<=30): grade='C'; break;
+        case (m<=40): grade='B'; break;
+        case (m<=50): grade='A'; break;
+        default: grade='Invalid'; break;
+      }
+      document.getElementById('gradeOut').textContent = "Grade: "+grade;
+    }
+
+    // 5
+    function lookupChar(){
+      const ch = document.getElementById('charIn').value.trim();
+      const map = {p:'PrepBytes',z:'Zenith',e:'Expert Coder',d:'Data Structure'};
+      const key = ch.toLowerCase();
+      const res = map[key] || "Invalid character";
+      document.getElementById('charOut').textContent = res;
+    }
+
+    // 6
+    function largestThree(){
+      const [a,b,c] = ['n1','n2','n3'].map(id=>+document.getElementById(id).value);
+      let res;
+      if(a===b && b===c) res="All three numbers are equal";
+      else res="Largest: "+Math.max(a,b,c);
+      document.getElementById('largestOut').textContent = res;
+    }
+
+    // 7
+    function secondSmallest(){
+      const [x,y,z] = ['s1','s2','s3'].map(id=>+document.getElementById(id).value);
+      const arr = [x,y,z].sort((a,b)=>a-b);
+      document.getElementById('secondOut').textContent = "Second smallest: "+arr[1];
+    }
+
+    // 8
+    function checkTriangle(){
+      const [a,b,c] = ['ang1','ang2','ang3'].map(id=>+document.getElementById(id).value);
+      const sum = a+b+c;
+      if(sum!==180){
+        document.getElementById('triOut').textContent = "Angles do not form a triangle";
+        return;
+      }
+      const max = Math.max(a,b,c);
+      const type = max<90 ? "Acute triangle" : (max>90 ? "Obtuse triangle" : "Right triangle");
+      document.getElementById('triOut').textContent = type;
+    }
+
+    // ==========  ITERATION  ==========
+
+    // 1
+    function countDigits(){
+      const num = Math.abs(document.getElementById('digitNum').value);
+      document.getElementById('digitOut').textContent = "Digits: "+num.toString().length;
+    }
+
+    // 2
+    function countFives(){
+      const str = document.getElementById('fiveNum').value;
+      let cnt=0;
+      for(const ch of str) if(ch==='5') cnt++;
+      document.getElementById('fiveOut').textContent = "Occurrences of 5: "+cnt;
+    }
+
+    // 3
+    function sumEven(){
+      const N = +document.getElementById('evenN').value;
+      let sum=0;
+      for(let i=2;i<=N;i+=2) sum+=i;
+      document.getElementById('evenOut').textContent = "Sum: "+sum;
+    }
+
+    // 4
+    function sumDigits(){
+      const str = document.getElementById('sumDigNum').value;
+      let sum=0;
+      for(const ch of str){
+        const d = parseInt(ch);
+        if(!isNaN(d)) sum+=d;
+      }
+      document.getElementById('sumDigOut').textContent = "Sum of digits: "+sum;
+    }
+
+    // 5
+    function printPattern(){
+      const lines = +document.getElementById('lines').value;
+      let out='';
+      for(let i=1;i<=lines;i++){
+        out+='*'.repeat(i)+'\n';
+      }
+      document.getElementById('patternOut').textContent = out;
+    }
+
+    // 6
+    function isPrime(){
+      const n = +document.getElementById('primeNum').value;
+      if(n<2){document.getElementById('primeOut').textContent="Not a prime";return;}
+      let prime=true;
+      for(let i=2;i*i<=n;i++){
+        if(n%i===0){prime=false;break;}
+      }
+      document.getElementById('primeOut').textContent = prime ? "Prime" : "Not a prime";
+    }
+
+    // 7
+    function print1toN(){
+      const N = +document.getElementById('printN').value;
+      let out='';
+      for(let i=1;i<=N;i++) out+=i+' ';
+      document.getElementById('printOut').textContent = out;
+    }
+
+    // 8
+    function printTable(){
+      const n = +document.getElementById('tableNum').value;
+      let out='';
+      for(let i=1;i<=10;i++) out+=`${n} x ${i} = ${n*i}\n`;
+      document.getElementById('tableOut').textContent = out;
+    }
+  </script>
+</body>
+</html>
